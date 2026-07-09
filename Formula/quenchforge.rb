@@ -5,13 +5,13 @@
 class Quenchforge < Formula
   desc "Patched ggml inference for AMD-Mac (chat, embed, rerank, transcribe)"
   homepage "https://github.com/Cerid-AI/quenchforge"
-  version "0.9.0"
+  version "0.10.0"
   license "Apache-2.0"
   depends_on :macos
 
   if Hardware::CPU.intel?
-    url "https://github.com/Cerid-AI/quenchforge/releases/download/v0.9.0/quenchforge_0.9.0_darwin_amd64.tar.gz"
-    sha256 "3cad7f0b688b697b6961156f756c762891f3b86a83e380baff8c8fe8a3c16448"
+    url "https://github.com/Cerid-AI/quenchforge/releases/download/v0.10.0/quenchforge_0.10.0_darwin_amd64.tar.gz"
+    sha256 "98225db1a03b84619a8069b53a4c83b356952ec75e51b09b9acbfbd0f0c2f17f"
 
     define_method(:install) do
       bin.install "quenchforge"
@@ -20,8 +20,8 @@ class Quenchforge < Formula
     end
   end
   if Hardware::CPU.arm?
-    url "https://github.com/Cerid-AI/quenchforge/releases/download/v0.9.0/quenchforge_0.9.0_darwin_arm64.tar.gz"
-    sha256 "7911618e6896d7a7bad2f2085d4a7a42eb3ecb124f85e11f47b44008379dd8b1"
+    url "https://github.com/Cerid-AI/quenchforge/releases/download/v0.10.0/quenchforge_0.10.0_darwin_arm64.tar.gz"
+    sha256 "693429533a0042b8dd6628e608c67106566fd0978219e06704f1df756a94bbbf"
 
     define_method(:install) do
       bin.install "quenchforge"
