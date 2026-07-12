@@ -5,13 +5,13 @@
 class Quenchforge < Formula
   desc "Patched ggml inference for AMD-Mac (chat, embed, rerank, transcribe)"
   homepage "https://github.com/Cerid-AI/quenchforge"
-  version "0.10.0"
+  version "0.10.1"
   license "Apache-2.0"
   depends_on :macos
 
   if Hardware::CPU.intel?
-    url "https://github.com/Cerid-AI/quenchforge/releases/download/v0.10.0/quenchforge_0.10.0_darwin_amd64.tar.gz"
-    sha256 "98225db1a03b84619a8069b53a4c83b356952ec75e51b09b9acbfbd0f0c2f17f"
+    url "https://github.com/Cerid-AI/quenchforge/releases/download/v0.10.1/quenchforge_0.10.1_darwin_amd64.tar.gz"
+    sha256 "7f5c80a0bf931b8b327a98a6e2aa519cec597a31c7905ed3cd8c0b90fcb2b231"
 
     define_method(:install) do
       bin.install "quenchforge"
@@ -20,14 +20,29 @@ class Quenchforge < Formula
     end
   end
   if Hardware::CPU.arm?
-    url "https://github.com/Cerid-AI/quenchforge/releases/download/v0.10.0/quenchforge_0.10.0_darwin_arm64.tar.gz"
-    sha256 "693429533a0042b8dd6628e608c67106566fd0978219e06704f1df756a94bbbf"
+    url "https://github.com/Cerid-AI/quenchforge/releases/download/v0.10.1/quenchforge_0.10.1_darwin_arm64.tar.gz"
+    sha256 "50a1a19964cc76d38325b8480acd468386eeba36882c468e14c37185fcc3e01c"
 
     define_method(:install) do
       bin.install "quenchforge"
       bin.install "quenchforge-preflight"
       (var/"log/quenchforge").mkpath
     end
+  end
+
+  def caveats
+    <<~EOS
+      Upgrading while the service is running: brew upgrade replaces the
+      Cellar binary UNDER the live server. macOS codesign validation can
+      then SIGKILL it mid-flight ("Code Signature Invalid"), and until
+      restarted it keeps executing the old version. After every upgrade,
+      restart the service exactly once and wait for "gateway listening"
+      in the log:
+
+        brew services restart quenchforge
+
+      `quenchforge doctor` reports this state under "Running server binary".
+    EOS
   end
 
   service do
