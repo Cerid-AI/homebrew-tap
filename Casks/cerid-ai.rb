@@ -13,6 +13,7 @@ cask "cerid-ai" do
   end
 
   auto_updates true
+  depends_on macos: ">= :ventura"
 
   app "Cerid AI.app"
 
